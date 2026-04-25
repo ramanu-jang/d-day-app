@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>모멘텀 카운터 | D-Day 대시보드</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- 아름다운 한글 서체를 위해 Pretendard 폰트 추가 및 Inter 폰트 혼용 -->
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#5d5c78",
+                        "on-primary": "#f6f7ff",
+                        "surface-bright": "#faf8ff",
+                        "error-container": "#fe8983",
+                        "on-primary-fixed": "#003f7d",
+                        "outline": "#737a91",
+                        "tertiary-fixed-dim": "#cbc9e9",
+                        "on-secondary-fixed-variant": "#5a5b61",
+                        "surface-container-highest": "#dbe2fb",
+                        "tertiary-container": "#d9d7f8",
+                        "on-tertiary-fixed-variant": "#54546f",
+                        "tertiary-fixed": "#d9d7f8",
+                        "inverse-primary": "#5f9efb",
+                        "surface-variant": "#dbe2fb",
+                        "on-tertiary-fixed": "#383751",
+                        "on-surface-variant": "#575f74",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#f8f8ff",
+                        "on-surface": "#2b3245",
+                        "secondary-container": "#e2e2e9",
+                        "primary-dim": "#0052a0",
+                        "on-primary-fixed-variant": "#005bb0",
+                        "on-error-container": "#752121",
+                        "secondary-dim": "#515359",
+                        "on-background": "#2b3245",
+                        "surface-dim": "#d1d9f7",
+                        "surface-tint": "#005db5",
+                        "error": "#9f403d",
+                        "outline-variant": "#aab1ca",
+                        "secondary": "#5d5f65",
+                        "on-tertiary-container": "#4a4a65",
+                        "secondary-fixed": "#e2e2e9",
+                        "error-dim": "#4e0309",
+                        "surface-container-low": "#f2f3ff",
+                        "on-secondary-container": "#505257",
+                        "secondary-fixed-dim": "#d3d4db",
+                        "inverse-surface": "#0c0e15",
+                        "on-tertiary": "#fbf7ff",
+                        "primary-fixed-dim": "#bfd5ff",
+                        "background": "#faf8ff",
+                        "tertiary-dim": "#51516c",
+                        "surface": "#faf8ff",
+                        "inverse-on-surface": "#9b9ca6",
+                        "on-primary-container": "#00519e",
+                        "surface-container-high": "#e2e7fd",
+                        "primary": "#005db5",
+                        "on-error": "#fff7f6",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container": "#eaedff",
+                        "primary-container": "#d6e3ff",
+                        "on-secondary-fixed": "#3d3f45"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Pretendard", "Inter", "sans-serif"],
+                        "body": ["Pretendard", "Inter", "sans-serif"],
+                        "label": ["Pretendard", "Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #005db5 0%, #0052a0 100%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f2f3ff; }
+        ::-webkit-scrollbar-thumb { background: #aab1ca; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-[#faf8ff] dark:bg-[#0a0a0c] shadow-[0_32px_64px_-15px_rgba(43,50,69,0.06)]">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-xl font-bold tracking-tighter text-[#2b3245] dark:text-[#f6f7ff]">모멘텀 카운터</span>
+<nav class="hidden md:flex items-center gap-8 font-semibold tracking-tight">
+<a class="text-[#005db5] dark:text-[#47a1ff] border-b-2 border-[#005db5] dark:border-[#47a1ff] pb-1" href="#">대시보드</a>
+<a class="text-[#575f74] dark:text-[#aab1ca] hover:text-[#2b3245] dark:hover:text-[#f6f7ff] transition-colors" href="#">이벤트</a>
+<a class="text-[#575f74] dark:text-[#aab1ca] hover:text-[#2b3245] dark:hover:text-[#f6f7ff] transition-colors" href="#">기록</a>
+<a class="text-[#575f74] dark:text-[#aab1ca] hover:text-[#2b3245] dark:hover:text-[#f6f7ff] transition-colors" href="#">설정</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="btn-primary-gradient text-on-primary px-5 py-2 rounded-md font-semibold text-sm hover:opacity-90 active:scale-[0.99] transition-all duration-150">
+                    새 카운터
+                </button>
+<div class="flex items-center gap-4 text-[#575f74]">
+<span class="material-symbols-outlined cursor-pointer hover:bg-[#e2e7fd]/50 p-2 rounded-md transition-all">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-[#e2e7fd]/50 p-2 rounded-md transition-all">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow w-full max-w-[1440px] mx-auto px-8 py-10 grid grid-cols-12 gap-8">
+<!-- Left & Center: Primary Counter & Grid -->
+<div class="col-span-12 lg:col-span-8 space-y-10">
+<!-- Primary Counter Card -->
+<section class="bg-surface-container-lowest p-10 rounded-xl relative overflow-hidden">
+<!-- Background visual element -->
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-5 pointer-events-none">
+<img alt="Primary counter visual" class="object-cover w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7877qSi6-kPdYTeXRI-RLh1N1IjGmyVMgLiuk49OnImBNXPR3bTtJHcGIaaIfhkTvVf58aHiIYrpt0CcH3-RKmG_8l54vVt-gJOP-yqIdLjxPxdUzY_NytM8vYpdkeuR1AN9J_4OXaEfrKySAuXalnjHeeReNY8KYQYkdCL8EFUgej6blW8ZIk2MFGMeLVRj5YsQb1EOcUU3YpHJ_fv4Fr3AbD_z-y1GRwEYQuInd6NaDFVkIBJUFj2auzGux3tIHueyMv7cKd-U"/>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-weight="fill">rocket_launch</span>
+<span class="text-xs font-bold uppercase tracking-[0.2em] text-outline">임박한 목표</span>
+</div>
+<h1 id="primary-event-name" class="text-4xl md:text-5xl font-extrabold text-on-surface tracking-tight mb-12 max-w-2xl break-keep">구글 안티그래비티 프로젝트 런칭</h1>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col">
+<span id="days" class="text-6xl md:text-8xl font-black text-primary tracking-tighter">00</span>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mt-2 font-['Inter']">일 (Days)</span>
+</div>
+<div class="flex flex-col">
+<span id="hours" class="text-6xl md:text-8xl font-black text-primary tracking-tighter">00</span>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mt-2 font-['Inter']">시간 (Hours)</span>
+</div>
+<div class="flex flex-col">
+<span id="minutes" class="text-6xl md:text-8xl font-black text-primary tracking-tighter">00</span>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mt-2 font-['Inter']">분 (Minutes)</span>
+</div>
+<div class="flex flex-col">
+<span id="seconds" class="text-6xl md:text-8xl font-black text-primary tracking-tighter">00</span>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mt-2 font-['Inter']">초 (Seconds)</span>
+</div>
+</div>
+<div class="mt-12 flex items-center gap-4 text-sm font-medium text-on-surface-variant bg-surface-container-low w-fit px-4 py-2 rounded-lg">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+<span id="primary-target-date">목표일: 미설정</span>
+</div>
+</div>
+</section>
+<!-- My Counters Grid -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">내 카운터</h2>
+<button class="text-primary font-semibold text-sm hover:underline">전체 보기</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-low p-6 rounded-lg hover:bg-surface-container-high transition-all group">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">history_edu</span>
+<span class="bg-on-surface text-on-primary text-[10px] font-bold px-2 py-1 rounded tracking-tighter font-['Inter']">D-04</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-1">건축학 기말고사</h3>
+<p class="text-xs font-medium text-on-surface-variant mb-6">목표일: 2024년 8월 12일</p>
+<div class="w-full bg-outline-variant/30 h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-lg hover:bg-surface-container-high transition-all group">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">beach_access</span>
+<span class="bg-on-surface text-on-primary text-[10px] font-bold px-2 py-1 rounded tracking-tighter font-['Inter']">D-28</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-1">아말피 휴가</h3>
+<p class="text-xs font-medium text-on-surface-variant mb-6">목표일: 2024년 9월 5일</p>
+<div class="w-full bg-outline-variant/30 h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[40%]"></div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low p-6 rounded-lg hover:bg-surface-container-high transition-all group">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">favorite</span>
+<span class="bg-on-surface text-on-primary text-[10px] font-bold px-2 py-1 rounded tracking-tighter font-['Inter']">D-112</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-1">10주년 기념일</h3>
+<p class="text-xs font-medium text-on-surface-variant mb-6">목표일: 2024년 12월 20일</p>
+<div class="w-full bg-outline-variant/30 h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[15%]"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right: Sidebar Quick Add -->
+<aside class="col-span-12 lg:col-span-4">
+<div class="bg-surface-container-low p-8 rounded-xl sticky top-28">
+<h2 class="text-xl font-bold tracking-tight text-on-surface mb-2">빠른 등록</h2>
+<p class="text-sm font-medium text-on-surface-variant mb-8 break-keep">나만의 새로운 카운트다운을 즉석에서 설정해보세요.</p>
+<form id="add-counter-form" class="space-y-6">
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">이벤트 이름</label>
+<input id="event-name-input" class="w-full font-medium bg-surface-container-highest border-none border-b-2 border-outline focus:border-primary focus:ring-0 text-on-surface px-0 py-3 transition-all placeholder:text-outline-variant/60" placeholder="예: 구글 데모 제출일" type="text" required/>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">목표 날짜</label>
+<div class="relative">
+<input id="target-date-input" class="w-full font-medium bg-surface-container-highest border-none border-b-2 border-outline focus:border-primary focus:ring-0 text-on-surface px-0 py-3 transition-all" type="date" required/>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-bold uppercase tracking-widest text-on-surface-variant mb-2">중요도</label>
+<div class="flex gap-2 mt-2">
+<button class="flex-1 py-2 text-xs font-semibold rounded-full bg-secondary-container text-on-secondary-container border border-transparent hover:border-outline transition-all" type="button">일반</button>
+<button class="flex-1 py-2 text-xs font-semibold rounded-full bg-primary text-on-primary" type="button">중요🔥</button>
+</div>
+</div>
+<button type="submit" class="w-full btn-primary-gradient text-on-primary py-4 rounded-md font-bold tracking-tight shadow-lg shadow-primary/10 active:scale-[0.98] transition-transform mt-6">
+                        카운터 등록하기
+                    </button>
+</form>
+<div class="mt-10 pt-10 border-t border-outline-variant/20">
+<div class="flex items-center gap-4 p-4 bg-surface-container-lowest rounded-lg border border-outline-variant/10">
+<div class="bg-primary-container p-2 rounded-md">
+<span class="material-symbols-outlined text-on-primary-container">info</span>
+</div>
+<p class="text-[12px] font-medium leading-relaxed text-on-surface-variant break-keep">
+                            스마트 동기화 지원 기능으로 모바일과 데스크톱 어디에서나 카운팅을 유지할 수 있습니다.
+                        </p>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-[#f2f3ff] dark:bg-[#121416]">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-12 py-10 max-w-[1440px] mx-auto gap-6 font-semibold text-sm text-[#575f74] dark:text-[#aab1ca]">
+<div class="flex flex-col md:flex-row items-center gap-8">
+<span class="font-bold text-[#2b3245] dark:text-[#f6f7ff]">모멘텀 카운터 시스템 (Momentum System)</span>
+<span class="font-normal">© 2024 Momentum System Inc.</span>
+</div>
+<div class="flex gap-8">
+<a class="hover:text-[#005db5] dark:hover:text-[#47a1ff] transition-colors" href="#">문서 가이드</a>
+<a class="hover:text-[#005db5] dark:hover:text-[#47a1ff] transition-colors" href="#">개인정보처리방침</a>
+<a class="hover:text-[#005db5] dark:hover:text-[#47a1ff] transition-colors" href="#">API 상태</a>
+<a class="hover:text-[#005db5] dark:hover:text-[#47a1ff] transition-colors" href="#">고객지원</a>
+</div>
+</div>
+</footer>
+<script src="script.js"></script>
+</body></html>
